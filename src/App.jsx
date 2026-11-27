@@ -357,7 +357,7 @@ async function callClaudeVision(imageBase64, mediaType, includeContext, signal, 
   };
   if (includeContext) body.tools = [{ type: "web_search_20250305", name: "web_search" }];
 
-  const response = await fetch("https://api.anthropic.com/v1/messages", {
+  const response = await fetch("/api/anthropic", {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -447,7 +447,7 @@ JSON shape:
 }`;
 
 async function fetchDailyNews(signal, accessToken) {
-  const response = await fetch("https://api.anthropic.com/v1/messages", {
+  const response = await fetch("/api/anthropic", {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -1144,7 +1144,7 @@ function FollowUpChat({ result, imageBase64, mediaType, getToken, enabled, onUpg
       const timer = setTimeout(() => controller.abort(), 40000);
       let res;
       try {
-        res = await fetch("https://api.anthropic.com/v1/messages", {
+        res = await fetch("/api/anthropic", {
           method: "POST",
           headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
           body: JSON.stringify({ model: "claude-sonnet-4-6", max_tokens: 600, system: FOLLOWUP_SYSTEM, messages }),

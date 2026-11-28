@@ -2397,10 +2397,10 @@ export default function SmartTrade() {
   // ---------- PRICING ----------
   if (view === "pricing") {
     const plans = [
-      { id: "pack", priceId: "price_1U7hIUAj5N9sH4585K2CCCFi", name: "Starter Pack", price: "9.99 €", period: "one-time", tag: null, desc: "20 chart analyses, no expiry.", features: ["20 analyses", "Full structure breakdown", "Market context toggle"] },
-      { id: "pack2", priceId: "price_1U7hIUAj5N9sH458epm9fMNv", name: "Growth Pack", price: "24.99 €", period: "/ month", tag: null, desc: "75 chart analyses every month.", features: ["75 analyses / month", "Full structure breakdown", "Market context toggle"] },
-      { id: "monthly", priceId: "price_1U7hIUAj5N9sH458QQSy81r3", name: "Unlimited Monthly", price: "39.99 €", period: "/ month", tag: "Most popular", desc: "Unlimited analyses, cancel anytime.", features: ["Unlimited analyses", "Full structure breakdown", "Market context toggle", "Priority processing"] },
-      { id: "annual", priceId: "price_1U7hIUAj5N9sH458YO1n5T3s", name: "Unlimited Annual", price: "299.99 €", period: "/ year", tag: "Save €180", desc: "Same as monthly, billed once a year.", features: ["Unlimited analyses", "Full structure breakdown", "Market context toggle", "Priority processing"] },
+      { id: "pack", priceId: "price_1U7hIUAj5N9sH4585K2CCCFi", name: "Starter Pack", price: "9.99 €", was: "14.99 €", off: "-33%", period: "one-time", tag: null, desc: "20 chart analyses, no expiry.", features: ["20 analyses", "Full structure breakdown", "Market context toggle"] },
+      { id: "pack2", priceId: "price_1U7hIUAj5N9sH458epm9fMNv", name: "Growth Pack", price: "24.99 €", was: "34.99 €", off: "-29%", period: "/ month", tag: null, desc: "75 chart analyses every month.", features: ["75 analyses / month", "Full structure breakdown", "Market context toggle"] },
+      { id: "monthly", priceId: "price_1U7hIUAj5N9sH458QQSy81r3", name: "Unlimited Monthly", price: "39.99 €", was: "49.99 €", off: "-20%", period: "/ month", tag: "Most popular", desc: "Unlimited analyses, cancel anytime.", features: ["Unlimited analyses", "Full structure breakdown", "Market context toggle", "Priority processing"] },
+      { id: "annual", priceId: "price_1U7hIUAj5N9sH458YO1n5T3s", name: "Unlimited Annual", price: "299.99 €", was: "479.88 €", off: "-37%", period: "/ year", tag: "Save €180", desc: "Same as monthly, billed once a year.", features: ["Unlimited analyses", "Full structure breakdown", "Market context toggle", "Priority processing"] },
     ];
     const planIcon = { pack: Coins, pack2: Layers, monthly: Gauge, annual: Clock };
     return (
@@ -2453,7 +2453,11 @@ export default function SmartTrade() {
                     <span className="mono" style={{ fontSize: 12, color: MUTE }}>{p.period}</span>
                   </div>
                 </div>
-                <div className="disp" style={{ fontSize: 28, fontWeight: 600, color: p.id === "monthly" ? GOLD_BRIGHT : TEXT, marginBottom: 8 }}>{p.price}</div>
+                <div style={{ display: "flex", alignItems: "baseline", flexWrap: "wrap", gap: 10, marginBottom: 8 }}>
+                  <span className="disp" style={{ fontSize: 28, fontWeight: 600, color: p.id === "monthly" ? GOLD_BRIGHT : TEXT }}>{p.price}</span>
+                  {p.was && <span className="mono" style={{ fontSize: 15, color: MUTE, textDecoration: "line-through", textDecorationThickness: "1.5px" }}>{p.was}</span>}
+                  {p.off && <span className="mono" style={{ fontSize: 11, fontWeight: 600, color: GREEN, background: GREEN + "1A", border: `1px solid ${GREEN}44`, borderRadius: 4, padding: "2px 6px", letterSpacing: 0.3 }}>{p.off}</span>}
+                </div>
                 <p className="mono" style={{ fontSize: 12.5, color: MUTE, margin: "0 0 12px", lineHeight: 1.5 }}>{p.desc}</p>
                 <div style={{ display: "flex", flexDirection: "column", gap: 5, marginBottom: 16 }}>
                   {p.features.map((f, i) => (
